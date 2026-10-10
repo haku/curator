@@ -10,9 +10,10 @@ public interface C {
 			".gif",
 			".jpeg",
 			".jpg",
+			".mp4",
 			".png",
+			".pdf",
 			".svg",
-			".webp",
-			".mp4"
+			".webp"
 			)));
 }
