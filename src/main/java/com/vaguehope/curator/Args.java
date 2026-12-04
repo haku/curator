@@ -1,6 +1,7 @@
 package com.vaguehope.curator;
 
 import java.io.File;
+import java.time.Duration;
 
 import org.kohsuke.args4j.Option;
 
@@ -9,6 +10,8 @@ public class Args {
 	@Option(name = "-h", aliases = { "--help" }, usage = "Print this help text.") private boolean help;
 	@Option(name = "--src", usage = "Dir path to read files from.", required = true) private String src;
 	@Option(name = "--dest", usage = "Dir path to manage files in.", required = true) private String dest;
+	@Option(name = "--min-age", usage = "Minimum input file modified age in ISO-8601 duration format PnDTnHnM.") private String inputMinAge = "PT15M";
+	@Option(name = "--change-delay", usage = "Duration to poll input file age in ISO-8601 duration format PnDTnHnM.") private String changeDelay = "PT5M";
 	@Option(name = "--dryrun", usage = "Do not modify file system.", required = false) private boolean dryRun;
 	@Option(name = "--db", usage = "File path to metadata DB.", required = true) private String db;
 	@Option(name = "--tagsmap", usage = "JSON file of tag mappings.") private String tagmap;
@@ -32,6 +35,14 @@ public class Args {
 
 	public File getDest() throws ArgsException {
 		return dirMustExist(this.dest);
+	}
+
+	public Duration getInputMinAge() {
+		return Duration.parse(this.inputMinAge);
+	}
+
+	public Duration getChangeDelay() {
+		return Duration.parse(this.changeDelay);
 	}
 
 	public boolean isDryRun() {

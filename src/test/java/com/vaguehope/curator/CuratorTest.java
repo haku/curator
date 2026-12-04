@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
@@ -54,6 +55,8 @@ public class CuratorTest {
 		this.destDir = this.tmp.newFolder("dest");
 		when(this.args.getSrc()).thenReturn(this.srcDir);
 		when(this.args.getDest()).thenReturn(this.destDir);
+		when(this.args.getInputMinAge()).thenReturn(Duration.ofSeconds(1));
+		when(this.args.getChangeDelay()).thenReturn(Duration.ofSeconds(1));
 
 		this.undertest = new Curator(this.fileCopier, this.fileHasher, this.fileRemover, this.args);
 
