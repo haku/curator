@@ -205,6 +205,16 @@
 			<scope>test</scope>
 		</dependency>
 
+
+		<!-- transient test deps for offline nix build. -->
+
+		<dependency>
+			<groupId>org.apache.maven.surefire</groupId>
+			<artifactId>surefire-junit-platform</artifactId>
+			<version>3.6.1</version>
+			<scope>test</scope>
+		</dependency>
+
 	</dependencies>
 
 </project>
