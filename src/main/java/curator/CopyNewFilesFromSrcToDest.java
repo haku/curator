@@ -71,7 +71,7 @@ public class CopyNewFilesFromSrcToDest {
 			file = files.iterator().next();
 		}
 		else {
-			file = files.stream().reduce(null, (a, b) -> b.lastModified() > a.lastModified() ? b : a);
+			file = files.stream().reduce(null, (a, b) -> a == null || b.lastModified() > a.lastModified() ? b : a);
 		}
 
 		return Duration.ofMillis(System.currentTimeMillis() - file.lastModified());

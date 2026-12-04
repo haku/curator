@@ -24,11 +24,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
-import curator.Args;
-import curator.Curator;
-import curator.FileCopier;
-import curator.FileHasher;
-import curator.FileRemover;
 import curator.data.DupeAndCanonical;
 import curator.data.FileAndData;
 import curator.data.FileData;
@@ -87,6 +82,23 @@ public class CuratorTest {
 		verifyNoInteractions(this.fileRemover);
 
 		assertFilesEqual(sf1, new File(this.destDir, "dir1/foo.jpg"));
+	}
+
+	@Test
+	public void itCopiesTwoFiles() throws Exception {
+		final File sd1 = mkDir(this.srcDir, "dir1");
+		final File sf1 = mkFileWithContent(sd1, "foo.jpg", "abcdef");
+		final File sf2 = mkFileWithContent(sd1, "bar.jpg", "abcdef");
+
+		this.undertest.run();
+
+		verify(this.fileCopier).copy(new SrcAndDest(sf1, new File(this.destDir, "dir1/foo.jpg")));
+		verify(this.fileCopier).copy(new SrcAndDest(sf2, new File(this.destDir, "dir1/bar.jpg")));
+		verifyNoMoreInteractions(this.fileCopier);
+		verifyNoInteractions(this.fileRemover);
+
+		assertFilesEqual(sf1, new File(this.destDir, "dir1/foo.jpg"));
+		assertFilesEqual(sf2, new File(this.destDir, "dir1/bar.jpg"));
 	}
 
 	@Test
