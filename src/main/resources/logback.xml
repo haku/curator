@@ -12,7 +12,7 @@
 		</encoder>
 	</appender>
 
-	<logger name="com.vaguehope.curator" level="INFO" />
+	<logger name="curator" level="INFO" />
 
 	<root level="info">
 		<appender-ref ref="default" />

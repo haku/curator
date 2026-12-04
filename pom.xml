@@ -47,7 +47,7 @@
 				<configuration>
 					<archive>
 						<manifest>
-							<mainClass>com.vaguehope.curator.Main</mainClass>
+							<mainClass>curator.Main</mainClass>
 						</manifest>
 					</archive>
 					<descriptorRefs>
